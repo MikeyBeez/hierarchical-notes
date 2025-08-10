@@ -44,7 +44,20 @@ export class HierarchyNavigator {
             .filter(doc => doc.hierarchyLevel === 1)
             .sort((a, b) => a.title.localeCompare(b.title));
         if (rootDocuments.length === 0) {
-            throw new Error('No Level 1 documents found to serve as navigation roots');
+            // If no Level 1 documents, find the highest-level document
+            const allDocs = Array.from(this.documents.values());
+            if (allDocs.length === 0) {
+                throw new Error('No documents available to build navigation tree');
+            }
+            const minLevel = Math.min(...allDocs.map(doc => doc.hierarchyLevel));
+            const rootCandidates = allDocs.filter(doc => doc.hierarchyLevel === minLevel);
+            const primaryRoot = rootCandidates[0];
+            console.warn(`⚠️ No Level 1 documents found. Using Level ${minLevel} document "${primaryRoot.title}" as root.`);
+            const flatMap = new Map();
+            const breadcrumbs = new Map();
+            const root = this.buildNodeRecursive(primaryRoot, null, flatMap, breadcrumbs, []);
+            this.navigationTree = { root, flatMap, breadcrumbs };
+            return this.navigationTree;
         }
         // For simplicity, use the first Level 1 document as the main root
         // In a real system, you might want multiple roots or a synthetic root
