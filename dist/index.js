@@ -1,4 +1,4 @@
-// hierarchical-notes - Phase 2 Complete: Content Processing & Analysis
+// hierarchical-notes - Phase 3 Complete: Smart Navigation & Discovery
 // Implementation of hierarchical documentation system for AI knowledge management
 // Phase 1: Foundation Components
 export { DocumentClassifier } from './core/DocumentClassifier.js';
@@ -8,10 +8,14 @@ export { MetadataManager } from './core/MetadataManager.js';
 export { DocumentScanner } from './processors/DocumentScanner.js';
 export { GapAnalyzer } from './analysis/GapAnalyzer.js';
 export { ContentValidator } from './validation/ContentValidator.js';
+// Phase 3: Smart Navigation & Discovery Components
+export { HierarchicalSearch } from './discovery/HierarchicalSearch.js';
+export { SmartNavigator } from './discovery/SmartNavigator.js';
+export { DocGenerator } from './discovery/DocGenerator.js';
 // Type definitions
 export * from './types/HierarchicalDocument.js';
 /**
- * Enhanced HierarchicalNotes class with Phase 2 capabilities
+ * Enhanced HierarchicalNotes class with Phase 3 capabilities
  */
 import { DocumentClassifier } from './core/DocumentClassifier.js';
 import { HierarchyNavigator } from './core/HierarchyNavigator.js';
@@ -19,6 +23,9 @@ import { MetadataManager } from './core/MetadataManager.js';
 import { DocumentScanner } from './processors/DocumentScanner.js';
 import { GapAnalyzer } from './analysis/GapAnalyzer.js';
 import { ContentValidator } from './validation/ContentValidator.js';
+import { HierarchicalSearch } from './discovery/HierarchicalSearch.js';
+import { SmartNavigator } from './discovery/SmartNavigator.js';
+import { DocGenerator } from './discovery/DocGenerator.js';
 export class HierarchicalNotes {
     classifier;
     navigator;
@@ -26,13 +33,21 @@ export class HierarchicalNotes {
     scanner;
     gapAnalyzer;
     validator;
-    constructor() {
+    // Phase 3: Smart Navigation & Discovery
+    search;
+    smartNavigator;
+    docGenerator;
+    constructor(navigationContext) {
         this.classifier = new DocumentClassifier();
         this.navigator = new HierarchyNavigator();
         this.metadataManager = new MetadataManager();
         this.scanner = new DocumentScanner();
         this.gapAnalyzer = new GapAnalyzer();
         this.validator = new ContentValidator();
+        // Phase 3: Initialize smart components
+        this.search = new HierarchicalSearch();
+        this.smartNavigator = new SmartNavigator(navigationContext);
+        this.docGenerator = new DocGenerator();
     }
     /**
      * PHASE 1: Process a single document
@@ -75,10 +90,14 @@ export class HierarchicalNotes {
         }
         // Scan all documents
         const documents = await this.scanner.scanDirectory(rootPath, options);
-        // Add to all analyzers
+        // Add to all analyzers AND Phase 3 components
         this.navigator.addDocuments(documents);
         this.gapAnalyzer.addDocuments(documents);
         this.validator.addDocuments(documents);
+        // Phase 3: Add to smart components
+        this.search.addDocuments(documents);
+        this.smartNavigator.addDocuments(documents);
+        this.docGenerator.addDocuments(documents);
         const scanSummary = this.scanner.getScanSummary();
         console.log(`✅ Scan complete: ${documents.length} documents processed`);
         console.log(`📊 Distribution: L1:${scanSummary.documentsByLevel[1]} L2:${scanSummary.documentsByLevel[2]} L3:${scanSummary.documentsByLevel[3]} L4:${scanSummary.documentsByLevel[4]}`);
@@ -233,12 +252,95 @@ export class HierarchicalNotes {
         return this.navigator.getNavigationStats();
     }
     /**
-     * Clear all data
+     * PHASE 3: Intelligent search with context awareness
+     */
+    searchDocuments(query, options) {
+        console.log(`🔍 Performing intelligent search: "${query}"`);
+        return this.search.search(query, options || {});
+    }
+    /**
+     * PHASE 3: Smart search with user intent detection
+     */
+    smartSearch(query, userIntent) {
+        console.log(`🧠 Smart search with intent: ${userIntent || 'auto-detect'}`);
+        return this.search.smartSearch(query, userIntent);
+    }
+    /**
+     * PHASE 3: Get navigation suggestions for current document
+     */
+    getNavigationSuggestions(currentDocument, limit) {
+        console.log(`🧭 Getting navigation suggestions...`);
+        return this.smartNavigator.getNavigationSuggestions(currentDocument, limit);
+    }
+    /**
+     * PHASE 3: Get adaptive learning path for a topic
+     */
+    createLearningPath(topic, userGoal) {
+        console.log(`📚 Creating adaptive learning path for: ${topic}`);
+        return this.smartNavigator.getAdaptiveLearningPath(topic, userGoal);
+    }
+    /**
+     * PHASE 3: Get personalized dashboard
+     */
+    getPersonalizedDashboard() {
+        console.log(`📊 Generating personalized dashboard...`);
+        return this.smartNavigator.getPersonalizedDashboard();
+    }
+    /**
+     * PHASE 3: Generate templates for missing documents
+     */
+    generateDocumentTemplates(gaps, options) {
+        console.log(`🏗️ Generating document templates...`);
+        // Use existing gaps or analyze for new ones
+        const gapsToUse = gaps || this.gapAnalyzer.analyzeGaps().gaps;
+        return this.docGenerator.generateTemplatesForGaps(gapsToUse, options);
+    }
+    /**
+     * PHASE 3: Create custom document template
+     */
+    createCustomTemplate(title, hierarchyLevel, documentType, context, options) {
+        console.log(`📋 Creating custom template: ${title}`);
+        return this.docGenerator.generateTemplate(title, hierarchyLevel, documentType, context || {}, options);
+    }
+    /**
+     * PHASE 3: Track user navigation for analytics
+     */
+    trackNavigation(fromDocument, toDocument, method) {
+        this.smartNavigator.trackNavigation(fromDocument, toDocument, method);
+    }
+    /**
+     * PHASE 3: Mark document as completed for learning tracking
+     */
+    markDocumentCompleted(document) {
+        this.smartNavigator.markCompleted(document);
+    }
+    /**
+     * PHASE 3: Update user navigation preferences
+     */
+    updateNavigationPreferences(preferences) {
+        this.smartNavigator.updateUserPreferences(preferences);
+    }
+    /**
+     * PHASE 3: Get comprehensive system analytics
+     */
+    getSystemAnalytics() {
+        return {
+            search: this.search.getAnalytics(),
+            navigation: this.smartNavigator.getAnalytics(),
+            generation: this.docGenerator.getAnalytics()
+        };
+    }
+    /**
+     * Clear all data including Phase 3 components
      */
     clear() {
         this.scanner.clearResults();
         this.gapAnalyzer.clear();
         this.validator.clear();
+        // Phase 3: Clear smart components
+        this.search.clear();
+        this.smartNavigator.clear();
+        this.docGenerator.clear();
     }
     /**
      * Generate a unique document ID
@@ -286,19 +388,33 @@ export class HierarchicalNotes {
  * Default export for convenience
  */
 export default HierarchicalNotes;
-// Example usage function with Phase 2 capabilities
+// Example usage function with Phase 3 capabilities
 export function example() {
-    console.log('🎯 Hierarchical Notes - Phase 2 Content Processing Complete!');
+    console.log('🎆 Hierarchical Notes - Phase 3 Smart Navigation & Discovery Complete!');
     console.log('✅ Phase 1: DocumentClassifier, HierarchyNavigator, MetadataManager');
     console.log('✅ Phase 2: DocumentScanner, GapAnalyzer, ContentValidator');
+    console.log('✅ Phase 3: HierarchicalSearch, SmartNavigator, DocGenerator');
     console.log('');
-    console.log('📋 Advanced Usage:');
-    console.log('  const notes = new HierarchicalNotes();');
+    console.log('💫 Advanced Usage:');
+    console.log('  const notes = new HierarchicalNotes({ userLevel: "intermediate" });');
     console.log('  const analysis = await notes.analyzeDocumentationSystem("/path/to/docs");');
-    console.log('  console.log(analysis.gaps.recommendations);');
-    console.log('  console.log(analysis.validation.report);');
+    console.log('  ');
+    console.log('  // Phase 3: Smart Features');
+    console.log('  const searchResults = notes.smartSearch("implementation guide", "implement");');
+    console.log('  const suggestions = notes.getNavigationSuggestions(currentDoc);');
+    console.log('  const learningPath = notes.createLearningPath("API Integration", "mastery");');
+    console.log('  const templates = notes.generateDocumentTemplates(analysis.gaps.gaps);');
+    console.log('  const dashboard = notes.getPersonalizedDashboard();');
     console.log('');
-    console.log('🎯 Next: Phase 3 - Smart Navigation & Discovery');
+    console.log('🎆 Features:');
+    console.log('  🔍 Level-aware search with contextual ranking');
+    console.log('  🧭 Context-aware navigation suggestions');
+    console.log('  📚 Adaptive learning paths with progress tracking');
+    console.log('  📋 Intelligent document template generation');
+    console.log('  📊 Personalized dashboards and analytics');
+    console.log('  🧠 User behavior learning and optimization');
+    console.log('');
+    console.log('🎯 Next: Phase 4 - Integration & Automation');
 }
 // Run example if this is the main module
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -4,12 +4,24 @@ export { MetadataManager } from './core/MetadataManager.js';
 export { DocumentScanner } from './processors/DocumentScanner.js';
 export { GapAnalyzer } from './analysis/GapAnalyzer.js';
 export { ContentValidator } from './validation/ContentValidator.js';
+export { HierarchicalSearch } from './discovery/HierarchicalSearch.js';
+export { SmartNavigator } from './discovery/SmartNavigator.js';
+export { DocGenerator } from './discovery/DocGenerator.js';
 export * from './types/HierarchicalDocument.js';
+export type { SearchResult, SearchOptions, SearchAnalytics } from './discovery/HierarchicalSearch.js';
+export type { NavigationSuggestion, LearningPath, NavigationContext, NavigationAnalytics } from './discovery/SmartNavigator.js';
+export type { DocumentTemplate, ContentSuggestion, TemplateOptions, GenerationAnalytics } from './discovery/DocGenerator.js';
 import { HierarchyNavigator } from './core/HierarchyNavigator.js';
 import { DocumentScanner } from './processors/DocumentScanner.js';
 import { GapAnalyzer } from './analysis/GapAnalyzer.js';
 import { ContentValidator } from './validation/ContentValidator.js';
+import { HierarchicalSearch } from './discovery/HierarchicalSearch.js';
+import { SmartNavigator } from './discovery/SmartNavigator.js';
+import { DocGenerator } from './discovery/DocGenerator.js';
 import { HierarchicalDocument, ValidationResult, Gap } from './types/HierarchicalDocument.js';
+import type { SearchResult, SearchOptions } from './discovery/HierarchicalSearch.js';
+import type { NavigationSuggestion, LearningPath, NavigationContext } from './discovery/SmartNavigator.js';
+import type { DocumentTemplate, TemplateOptions } from './discovery/DocGenerator.js';
 export declare class HierarchicalNotes {
     private classifier;
     private navigator;
@@ -17,7 +29,10 @@ export declare class HierarchicalNotes {
     private scanner;
     private gapAnalyzer;
     private validator;
-    constructor();
+    private search;
+    private smartNavigator;
+    private docGenerator;
+    constructor(navigationContext?: Partial<NavigationContext>);
     /**
      * PHASE 1: Process a single document
      */
@@ -112,7 +127,78 @@ export declare class HierarchicalNotes {
         averageChildren: number;
     };
     /**
-     * Clear all data
+     * PHASE 3: Intelligent search with context awareness
+     */
+    searchDocuments(query: string, options?: SearchOptions): SearchResult[];
+    /**
+     * PHASE 3: Smart search with user intent detection
+     */
+    smartSearch(query: string, userIntent?: 'learn' | 'implement' | 'reference' | 'troubleshoot'): {
+        results: SearchResult[];
+        suggestions: {
+            betterQueries: string[];
+            recommendedPath: HierarchicalDocument[];
+            missingContent: string[];
+        };
+    };
+    /**
+     * PHASE 3: Get navigation suggestions for current document
+     */
+    getNavigationSuggestions(currentDocument?: HierarchicalDocument, limit?: number): NavigationSuggestion[];
+    /**
+     * PHASE 3: Get adaptive learning path for a topic
+     */
+    createLearningPath(topic: string, userGoal?: 'overview' | 'mastery' | 'implementation'): LearningPath | null;
+    /**
+     * PHASE 3: Get personalized dashboard
+     */
+    getPersonalizedDashboard(): {
+        continueReading: NavigationSuggestion[];
+        recommendedPaths: LearningPath[];
+        quickWins: HierarchicalDocument[];
+        reviewItems: HierarchicalDocument[];
+        newContent: HierarchicalDocument[];
+        progressSummary: {
+            documentsRead: number;
+            pathsCompleted: number;
+            timeSpent: number;
+            streak: number;
+        };
+    };
+    /**
+     * PHASE 3: Generate templates for missing documents
+     */
+    generateDocumentTemplates(gaps?: Gap[], options?: Partial<TemplateOptions>): DocumentTemplate[];
+    /**
+     * PHASE 3: Create custom document template
+     */
+    createCustomTemplate(title: string, hierarchyLevel: number, documentType: string, context?: {
+        parentDocument?: HierarchicalDocument;
+        relatedTopics?: string[];
+        targetAudience?: string;
+    }, options?: Partial<TemplateOptions>): DocumentTemplate;
+    /**
+     * PHASE 3: Track user navigation for analytics
+     */
+    trackNavigation(fromDocument: HierarchicalDocument, toDocument: HierarchicalDocument, method: 'suggestion' | 'search' | 'link' | 'breadcrumb' | 'manual'): void;
+    /**
+     * PHASE 3: Mark document as completed for learning tracking
+     */
+    markDocumentCompleted(document: HierarchicalDocument): void;
+    /**
+     * PHASE 3: Update user navigation preferences
+     */
+    updateNavigationPreferences(preferences: Partial<NavigationContext>): void;
+    /**
+     * PHASE 3: Get comprehensive system analytics
+     */
+    getSystemAnalytics(): {
+        search: ReturnType<HierarchicalSearch['getAnalytics']>;
+        navigation: ReturnType<SmartNavigator['getAnalytics']>;
+        generation: ReturnType<DocGenerator['getAnalytics']>;
+    };
+    /**
+     * Clear all data including Phase 3 components
      */
     clear(): void;
     /**

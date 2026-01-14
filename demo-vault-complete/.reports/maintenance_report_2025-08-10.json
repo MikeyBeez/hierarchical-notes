@@ -1,0 +1,71 @@
+{
+  "id": "report_1754841847018",
+  "timestamp": "2025-08-10T16:04:07.018Z",
+  "summary": {
+    "totalIssues": 2,
+    "criticalIssues": 0,
+    "autoFixedIssues": 0,
+    "pendingIssues": 2,
+    "documentsProcessed": 0,
+    "processingTime": 2
+  },
+  "issuesByCategory": {
+    "content": 1,
+    "links": 1
+  },
+  "issuesBySeverity": {
+    "high": 1,
+    "low": 1
+  },
+  "performanceMetrics": {
+    "searchResponseTime": 0,
+    "validationTime": 2,
+    "indexSize": 0,
+    "memoryUsage": 0
+  },
+  "recommendations": [],
+  "issues": [
+    {
+      "id": "issue_1754841847016_e7uyy9lyq",
+      "type": "error",
+      "category": "content",
+      "title": "Content validation failed",
+      "description": "validation.documentValidations is not iterable",
+      "affectedFiles": [],
+      "severity": "high",
+      "autoFixable": false,
+      "suggestedActions": [
+        {
+          "action": "Investigate error and fix manually",
+          "impact": "medium",
+          "effort": "high",
+          "automated": false
+        }
+      ],
+      "created": "2025-08-10T16:04:07.016Z",
+      "metadata": {
+        "error": "TypeError: validation.documentValidations is not iterable"
+      }
+    },
+    {
+      "id": "issue_1754841847018_om8l1tepm",
+      "type": "info",
+      "category": "links",
+      "title": "Link validation completed",
+      "description": "Internal link validation completed successfully",
+      "affectedFiles": [],
+      "severity": "low",
+      "autoFixable": false,
+      "suggestedActions": [],
+      "created": "2025-08-10T16:04:07.018Z",
+      "metadata": {
+        "analysisComplete": true
+      }
+    }
+  ],
+  "trends": {
+    "issueGrowthRate": 0,
+    "resolutionRate": 0,
+    "qualityScore": 94
+  }
+}

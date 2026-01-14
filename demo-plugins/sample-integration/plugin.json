@@ -1,0 +1,24 @@
+{
+  "name": "sample-integration",
+  "version": "1.0.0",
+  "description": "A integration plugin",
+  "author": "Developer",
+  "license": "MIT",
+  "keywords": [
+    "integration"
+  ],
+  "compatibility": {
+    "minSystemVersion": "1.0.0",
+    "requiredFeatures": [],
+    "optionalFeatures": []
+  },
+  "main": "index.js",
+  "permissions": [],
+  "hooks": [],
+  "apis": [],
+  "dependencies": {},
+  "category": "integration",
+  "tags": [
+    "integration"
+  ]
+}
